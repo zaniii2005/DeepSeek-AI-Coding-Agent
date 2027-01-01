@@ -112,7 +112,7 @@ class CodeAgentGUI:
             self.root.after(0, lambda: messagebox.showinfo("Done", "Code generation completed."))
         except Exception as exc:
             self.log(f"[ERROR]: {exc}")
-            self.root.after(0, lambda: messagebox.showerror("Error", str(exc)))
+            self.root.after(0, lambda err=str(exc): messagebox.showerror("Error", err))
         finally:
             self.root.after(0, lambda: self.run_btn.config(state="normal", text="Run Code Agent"))
 
